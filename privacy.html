@@ -8,73 +8,122 @@
     body { font-family: -apple-system, system-ui, sans-serif; max-width: 720px;
            margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; }
     h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+    h3 { font-size: 1rem; margin-top: 1.3rem; }
+    p.summary { background: #fffdf6; border: 1px solid #e8dcbc; border-radius: 10px; padding: .8rem 1rem; }
     footer { margin-top: 2.5rem; font-size: .85rem; color: #666; }
   </style>
 </head>
 <body>
   <h1>Privacy Policy — Palladius Bible Study</h1>
-  <p><em>Last updated: November 3, 2026</em></p>
+  <p><em>Last updated: December 7, 2026 (version 2.0)</em></p>
+
+  <p class="summary"><strong>In short:</strong> there are no accounts and we never
+  ask who you are. Scripture, commentaries and the library work offline on your
+  device. Only the optional AI analysis uses the internet: it talks to Google with
+  your own key, and to the Palladius Analysis Library to look up ready-made
+  analyses. Sending your own analyses to that library is <strong>off unless you
+  turn it on</strong>.</p>
 
   <p>Palladius Bible Study (“the App”) is a Bible study application for the
-  Ethiopian Orthodox Tewahedo Church tradition. Your privacy matters to us. The
-  App is designed to run on your device, and the developer does not operate any
-  server and does not collect, store, or receive any of your personal data.</p>
+  Ethiopian Orthodox Tewahedo Church tradition. Your privacy matters to us. This
+  policy explains what stays on your device and what the App’s optional online
+  features send.</p>
 
   <h2>Information We Collect</h2>
-  <p>The developer of the App does <strong>not</strong> collect, store, transmit,
-  or have access to any personal information. The App has no user accounts and
-  does not require you to sign in. All Scripture text, commentaries, dictionaries,
-  Strongʼs data, and study tools are stored locally on your device and work fully
-  offline. The one exception is the optional AI verse analysis feature described
-  below, which you choose to enable and which sends requests directly from your
-  device to Google using your own key — never to the developer.</p>
+  <p>The App has no user accounts, no sign-in and no advertising, and the developer
+  does <strong>not</strong> collect your name, email address, contacts, location
+  or any other personal information. All Scripture text, commentaries,
+  dictionaries, Strongʼs data, library books and study tools are stored on your
+  device and work offline.</p>
+  <p>The only information that leaves your device does so through the optional AI
+  analysis features described below: requests to Google Gemini with your own key,
+  and the Palladius Analysis Library.</p>
 
   <h2>Data Stored on Your Device</h2>
-  <p>Your reading position, bookmarks, highlights, notes, app settings, and (if you
-  choose to use AI analysis) your Google Gemini API key are saved only on your
-  device, in the App’s local storage. This information never leaves your device
-  except as you direct (see below) and is removed if you delete the App.</p>
+  <p>Your reading position, bookmarks, highlights, notes, app settings, saved
+  analyses, and (if you use AI analysis) your Google Gemini API key are saved only
+  on your device, in the App’s local storage. They are removed if you delete the
+  App. The App also keeps a random install number on your device, used only as
+  described under “Sharing your analyses”.</p>
 
   <h2>Optional AI Verse Analysis (Google Gemini)</h2>
-  <p>The App includes an <strong>optional</strong> feature that can generate a
-  deeper explanation or analysis of a Bible verse using Google’s Gemini AI. This
-  feature is off unless you use it, and it works as follows:</p>
+  <p>The App can write an apologetics or polemics analysis of a Bible verse using
+  Google’s Gemini AI. This feature is optional:</p>
   <ul>
-    <li>To use it, <strong>you provide your own personal Google Gemini API key</strong>,
-    which is stored only on your device. The developer never receives this key.</li>
-    <li>When you request an analysis, the App sends the relevant verse or passage
-    text and your request <strong>directly from your device to Google’s Gemini
-    servers</strong>, authenticated with your own API key.</li>
-    <li>Google processes that request and returns the explanation to your device.
-    This processing is performed by Google under
-    <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and
-    the terms governing your Google/Gemini API key. The verse-analysis “brain” is
-    the App itself; Google is used only to generate the text of the explanation.</li>
-    <li>The developer of the App operates no server in this process and does
-    <strong>not</strong> receive, store, log, or have access to your requests, the
-    responses, your API key, or any related content. Nothing is sent to the
+    <li>To write a new analysis, <strong>you provide your own Google Gemini API
+    key</strong>, which is stored only on your device. The developer never receives
+    this key.</li>
+    <li>When you ask for an analysis, the App sends the verse text and the request
+    <strong>directly from your device to Google’s Gemini servers</strong>,
+    authenticated with your own key.</li>
+    <li>Google processes the request under
+    <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and the
+    terms of your Gemini API key. These requests do not pass through the
     developer.</li>
   </ul>
-  <p>If you never use the AI analysis feature, the App makes no network requests and
-  functions entirely offline.</p>
+
+  <h2>The Palladius Analysis Library</h2>
+  <p>The Palladius Analysis Library is a small online service run by the developer.
+  It keeps ready-made apologetics and polemics analyses so that readers can open an
+  analysis of a verse at once, without waiting for Gemini and without using their
+  Gemini quota.</p>
+
+  <h3>Looking up an analysis</h3>
+  <p>When you open the analysis of a verse, the App first asks the library whether
+  an analysis already exists. This lookup sends only <strong>which verse it is</strong>
+  (the Bible edition, book, chapter and verse — or, for the verse of the day, its
+  reference and a short fingerprint of its text), <strong>the analysis type and
+  language</strong>, and the version of the App’s analysis instructions. It sends no
+  install number, no API key and nothing about you. You can turn lookups off in
+  <em>Settings › Analysis library › Open the library’s copy first</em>.</p>
+
+  <h3>Sharing your analyses (opt-in, off by default)</h3>
+  <p>Sharing is <strong>off until you turn it on</strong> in <em>Settings › Analysis
+  library › Share my finished analyses</em>. Only when it is on, each complete
+  analysis written on your device is sent to the library with:</p>
+  <ul>
+    <li>the analysis text, which verse it is for, its type and language;</li>
+    <li>the name of the Gemini model that wrote it and the App version;</li>
+    <li>the random install number, used only to stop one installation from
+    flooding the library. It is not your name, account or device identity, and we
+    do not use it to identify you.</li>
+  </ul>
+  <p>Shared analyses are not linked to your identity. Once accepted, an analysis
+  may be shown to other readers of the same verse in the same language. You can
+  turn sharing off again at any time; analyses already shared stay in the library.</p>
+
+  <h3>Where the library runs</h3>
+  <p>The library runs on <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>
+  (which handles the requests) and stores analyses in Google Cloud Firestore
+  (<a href="https://firebase.google.com/support/privacy">Firebase</a>). Like any
+  internet request, a lookup or upload reaches these services from your network
+  address; the library uses that address only for a moment, to limit the number of
+  requests per network, and does not store it. Only the developer can read the
+  stored analyses.</p>
+
+  <h3>Keeping and removing analyses</h3>
+  <p>Shared analyses are kept for as long as the library runs, so other readers can
+  use them. Because they are not linked to you, we cannot list “your” analyses, but
+  if you want an analysis removed, email us the verse and language and we will
+  remove it.</p>
 
   <h2>Third Parties &amp; Tracking</h2>
-  <p>The App contains no advertising, no analytics, and no third-party tracking
-  SDKs. The developer does not share any information with third parties, because
-  the developer does not collect any. The only third party the App can contact is
-  Google’s Gemini API, and only when you choose to use the optional AI analysis
-  feature with your own API key, as described above.</p>
+  <p>The App contains no advertising, no analytics and no third-party tracking
+  SDKs, and the developer does not sell or share information for advertising. The
+  only third parties involved are Google Gemini (only when you use AI analysis with
+  your own key) and the services that host the Palladius Analysis Library
+  (Cloudflare and Google Firebase), as described above.</p>
 
   <h2>Children’s Privacy</h2>
-  <p>The App does not knowingly collect information from anyone, including
-  children.</p>
+  <p>The App does not knowingly collect personal information from anyone,
+  including children.</p>
 
   <h2>Changes to This Policy</h2>
   <p>If this policy changes, the updated version will be posted on this page with
   a new “Last updated” date.</p>
 
   <h2>Contact</h2>
-  <p>Questions about this policy? Email
+  <p>Questions about this policy, or a request to remove an analysis? Email
   <a href="mailto:palladiustik@gmail.com">palladiustik@gmail.com</a>.</p>
 
   <footer>© 2026 Palladius. All rights reserved.</footer>
