@@ -27,20 +27,23 @@ Copy each field into App Store Connect. Character limits are noted; every field 
 
 ### Promotional Text (max 170) — editable anytime without review
 ```
-A complete Ethiopian Orthodox Tewahedo Bible in Amharic, Geʽez, Tigrinya, Oromo and English — with commentaries, dictionary, Strongʼs numbers and cross-references.
+The full 81-book Ethiopian Orthodox Tewahedo Bible in Amharic, plus Geʽez, Tigrinya, Oromo and English (KJV) — with commentaries, Strongʼs and cross-references.
 ```
+(160 characters. Replaces the old "A complete … Bible in Amharic, Geʽez, Tigrinya, Oromo and English", which promised the
+full canon in English: the KJV has 66 books — see the 2026-12 listing audit at the end of this file.)
 
 ### Description (max 4000)
 ```
 Palladius Bible Study is a comprehensive Bible study companion for the Ethiopian Orthodox Tewahedo Church (EOTC) tradition. It brings the full canon together with the study tools you need to read deeply, compare translations, and understand the text in its original languages.
 
 MULTILINGUAL SCRIPTURE
-• Amharic (standard and traditional)
-• Geʽez (classical liturgical language)
-• Tigrinya
-• Afaan Oromo
-• English (King James Version)
-Read side by side and switch languages instantly.
+• Amharic — Orthodox 81 (Semaniya Weahadu): the full 81-book EOTC canon, including Enoch, Jubilees and Meqabyan
+• Amharic 1954 (66 books)
+• Geʽez — Semaniya Weahadu (classical liturgical language)
+• Tigrinya (66 books)
+• Afaan Oromo (66 books)
+• English — King James Version (66 books; the EOTC books beyond these are read in Amharic)
+Switch translations instantly; the same book and chapter stay open.
 
 STUDY TOOLS
 • Cross-references that connect related passages across the whole Bible
@@ -88,13 +91,23 @@ Host them anywhere static (GitHub Pages, Netlify, your own domain) and paste the
 
 ## 4. App Privacy (Apps → App Privacy) — REQUIRED
 
-This app ships all content on-device and appears to have no accounts, ads, or analytics.
-Recommended answer: **"Data Not Collected."**
+⚠️ **"Data Not Collected" is no longer correct** (it was, before the licence check and the Palladius
+Analysis Library). The answers must match `Palladius-iOS/ios/App/App/PrivacyInfo.xcprivacy` and `privacy.html`:
 
-⚠️ Confirm this yourself: if any embedded SDK, web view endpoint, or the apologetics engine sends anything off-device (analytics, crash reporting, remote content), you must declare it. If it is truly 100% offline with no tracking, "Data Not Collected" is correct.
+| Data type | Linked to the user? | Tracking? | Purpose |
+|---|---|---|---|
+| **Identifiers → Device ID** (the app's random device code: licence check, library) | No | No | App Functionality |
+| **User Content → Other User Content** (analyses a reader chooses to share with the library) | No | No | App Functionality |
 
-Privacy Policy (if you must host one) minimal content:
-> "Palladius Bible Study does not collect, store, or share any personal data. All Scripture and study content is stored on your device and the app functions entirely offline."
+Everything else: not collected. No ads, no analytics, no accounts. Text sent to Google Gemini goes with the
+reader's own key, directly to Google (described in `privacy.html`, not part of the label).
+
+The label is ONE setting for all countries. If a country's store page still shows "Data Not Collected"
+after you publish the label above, that page is an old cached copy — nothing to change per country; it
+updates on Apple's side.
+
+The hosted privacy policy is `privacy.html` (already describes the device code, the Gemini requests and the
+library). Do not use the old one-line "does not collect any personal data" policy.
 
 ---
 
@@ -200,3 +213,13 @@ Capture these from the app running on device/simulator.
 | Privacy answers | Recommended | ✅ |
 | Age rating | ❌ | ✅ |
 | App Review | External only, light | Full review |
+
+---
+
+## 9. Listing audit — 2026-12 (what was found and what to do)
+
+| Finding | Verdict | Action in App Store Connect |
+|---|---|---|
+| Some country pages say "Data Not Collected", the US page says "Data Not Linked to You: Device ID, Other User Content" | The US label is the correct one (see section 4); the others are old cached pages. | App Privacy → check the label is exactly the two rows in section 4 and published. Nothing per country. |
+| Promotional text promised a "complete" Bible in English; the KJV has 66 books (a 5 Dec review complained) | True. | **DONE 2026-12-14:** live version 1.0's Promotional Text replaced (saved and re-checked in App Store Connect; plain ' and - as the store used). Version 2.0 (in preparation) keeps its own "Now with the Church Fathers…" text, which makes no full-canon claim. **DONE 2026-12-14:** version 2.0's Description (its own, newer text) had only its MULTILINGUAL SCRIPTURE list replaced with the per-edition book counts (Orthodox 81 = full 81-book canon incl. Enoch, Jubilees, Meqabyan; Amharic 1954, Tigrinya, Oromo, KJV = 66 books); saved and re-checked, 2,760 characters. It goes live when 2.0 passes review. Update the **Description** with the new MULTILINGUAL SCRIPTURE list in the next version you submit (the description needs a review). Optionally reply to the 5 Dec review: the full 81-book canon is in Amharic (Orthodox 81); the English KJV has 66 books. |
+| Mac: "Requires macOS 12 / Apple M1" and "Designed for iPad. Not verified for macOS" | Both are Apple's automatic labels for an iPad app offered on Apple-silicon Macs — not something the listing claims. | **Owner decided (2026-12-14): KEEP the app on Apple-silicon Macs.** Leave **Pricing and Availability → iPhone and iPad Apps on Apple Silicon Macs** on; test on an M-series Mac when one is at hand. Original note: owner's choice: — turn it off if the app should not be offered on Macs, or keep it and test the app on an M-series Mac first (the "Not verified" note is Apple's; check in App Store Connect whether it offers to mark the app as verified once tested). |
